@@ -10,6 +10,7 @@ use AdzerCMS\Balance\Controller\Cabinet\BalanceController;
 use AdzerCMS\Balance\Currencies;
 use AdzerCMS\Contracts\Ui\Area;
 use AdzerCMS\Contracts\Ui\Menu;
+use AdzerCMS\Contracts\Ui\MenuBlock;
 use AdzerCMS\Contracts\Ui\MenuItem;
 use AdzerCMS\Core\Entity\User;
 use AdzerCMS\Core\Ui\Sums;
@@ -30,8 +31,8 @@ final readonly class BalanceMenu implements Menu
     public function items(Area $area): array
     {
         return [Area::Admin === $area
-            ? new MenuItem(FinanceController::PAGE, t('balance.menu.finance'), 400, [FinanceController::PAGE], icon: 'banknote')
-            : new MenuItem(BalanceController::PAGE, t('balance.title'), 820, [BalanceController::PAGE], icon: 'card', value: $this->left(), bar: true)];
+            ? new MenuItem(FinanceController::PAGE, t('balance.menu.finance'), 400, [FinanceController::PAGE], icon: 'banknote', block: MenuBlock::Finance)
+            : new MenuItem(BalanceController::PAGE, t('balance.title'), 820, [BalanceController::PAGE], icon: 'card', block: MenuBlock::Finance, value: $this->left(), bar: true)];
     }
 
     private function left(): ?string
