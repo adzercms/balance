@@ -31,7 +31,7 @@ final readonly class BalanceMenu implements Menu
     public function items(Area $area): array
     {
         return [Area::Admin === $area
-            ? new MenuItem(FinanceController::PAGE, t('balance.menu.finance'), 400, [FinanceController::PAGE], icon: 'banknote', block: MenuBlock::Finance)
+            ? new MenuItem(FinanceController::PAGE, t('balance.menu.finance'), 400, [FinanceController::PAGE, 'admin_user_entry'], icon: 'banknote', block: MenuBlock::Finance)
             : new MenuItem(BalanceController::PAGE, t('balance.title'), 820, [BalanceController::PAGE], icon: 'card', block: MenuBlock::Finance, value: $this->left(), bar: true)];
     }
 

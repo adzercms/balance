@@ -269,7 +269,7 @@ final class BalanceWebTest extends SchemaTestCase
         $number = self::service(BalanceAccounts::class)->number($idle);
         $this->admin();
 
-        $this->post(\sprintf('/admin/users/%d/drop', $idle->getId()));
+        $this->post('/admin/users', ['op' => 'drop', 'id' => $idle->getId()]);
         self::assertResponseRedirects('/admin/users');
         self::assertNull(self::service(BalanceAccounts::class)->findByNumber($number));
         self::assertSame([], self::service(PaymentRepository::class)->findBy(['payer' => $number]), 'an unpaid order goes with the record');
@@ -279,9 +279,9 @@ final class BalanceWebTest extends SchemaTestCase
         $this->fund($this->user, '15');
         self::assertSame(self::phrase('balance.refusal.has_balance'), self::reason($policy->deletionRefusal($this->user)));
 
-        $this->post(\sprintf('/admin/users/%d/drop', $this->user->getId()));
+        $this->post('/admin/users', ['op' => 'drop', 'id' => $this->user->getId()]);
         self::assertSame(self::phrase('balance.refusal.archive_only'), self::toast($this->client->followRedirect(), 'error'));
-        $this->post(\sprintf('/admin/users/%d/state', $this->user->getId()), ['status' => Status::Archived->value]);
+        $this->post('/admin/users', ['op' => 'archive', 'id' => $this->user->getId()]);
         self::assertSame(Status::Archived, $this->reread($this->user)->getStatus());
     }
 
